@@ -1,0 +1,180 @@
+/* ── Reset y base ── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f0f0f0;
+    color: #1a1a1a;
+    min-height: 100vh;
+}
+
+/* ── Header ── */
+header {
+    background-color: #003087;
+    padding: 1.5rem 2rem;
+    border-bottom: 5px solid #e30613;
+    text-align: center;
+}
+
+header h1 {
+    color: #ffffff;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* ── Grid de cards ── */
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    padding: 2.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ── Card ── */
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    gap: 0.75rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(227, 6, 19, 0.20);
+}
+
+/* ── Nombre de la moto ── */
+.card .nombre {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #003087;
+    text-align: center;
+}
+
+/* ── Imagen ── */
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    display: block;
+}
+
+/* ── Precio ── */
+.card .precio {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #e30613;
+}
+
+/* ── Botón Ver video ── */
+.btn-play {
+    display: block;
+    margin: 0.25rem auto 0;
+    background: #e30613;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-play:hover {
+    background: #b8000f;
+    transform: scale(1.30);
+}
+
+/* ── Botón Cerrar video ── */
+.btn-close-video {
+    display: none;
+    width: 100%;
+    background: #f0f0f0;
+    color: #555;
+    border: none;
+    border-top: 1px solid #ddd;
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-close-video:hover {
+    background: #e0e0e0;
+    color: #111;
+}
+
+/* ── Video wrapper ── */
+.video-wrapper {
+    display: none;
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    width: 100%;
+    border-radius: 8px;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 8px;
+}
+
+/* ── Estados activos del video ── */
+.card.video-active img              { display: none; }
+.card.video-active .video-wrapper   { display: block; }
+.card.video-active .btn-play        { display: none; }
+.card.video-active .btn-close-video { display: block; }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+    .contenedor {
+        padding: 1.5rem 1rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+}
+
+#reloj {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    font-family: 'Courier New', monospace;
+    text-align: right;
+    margin-left: auto;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+    background-color: #003087;
+    border-bottom: 5px solid #e30613;
+}
